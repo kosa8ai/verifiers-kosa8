@@ -1,0 +1,33 @@
+# Run verifiers' code-golf example on kosa8 Cloud with a scripted model (no LLM cost).
+#
+#   pip install verifiers-kosa8
+#   pip install "code-golf @ git+https://github.com/PrimeIntellect-ai/verifiers#subdirectory=environments/code_golf"
+#   python examples/scripted_model.py 18766 &
+#   cloudflared tunnel --url http://127.0.0.1:18765        # note the https://<name>.trycloudflare.com URL
+#   export KOSA8_API_KEY=k8c_live_... FAKE_MODEL_KEY=unused
+#   vf-run code-golf -n 3 -r 2 @ examples/code_golf.toml
+#
+# Replace the [client] section with your own model endpoint for a real evaluation.
+
+model = "scripted"
+
+[client]
+base_url = "http://127.0.0.1:18766/v1"
+api_key_var = "FAKE_MODEL_KEY"
+
+# The harness runs inside each kosa8 sandbox and reaches the model through verifiers'
+# interception server on this machine, so expose that server through a tunnel.
+[env.interception]
+type = "server"
+
+[env.interception.tunnel]
+type = "custom"
+url = "https://<name>.trycloudflare.com"
+port = 18765
+
+[env.golfer.runtime]
+type = "custom"
+import_path = "verifiers_kosa8.Kosa8Backend"
+ttl_s = 600
+labels = { purpose = "code-golf-demo" }
+# allow = []   # no egress for the agent beyond the interception route

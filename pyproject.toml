@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "verifiers-kosa8"
+version = "0.1.0"
+description = "kosa8 Cloud microVM sandboxes as a verifiers runtime"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "kosa8" }]
+requires-python = ">=3.11,<3.15"
+keywords = ["verifiers", "prime-intellect", "reinforcement-learning", "rl", "environments", "sandbox", "kosa8", "microvm"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # The v1 custom runtime plugin interface shipped in 0.4.0; tested on 0.4.1 and 0.4.2.dev142.
+    "verifiers>=0.4.1",
+    "kosa8>=0.12.0,<1",
+    "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://kosa8.com"
+Documentation = "https://docs.kosa8.com/guides/verifiers/"
+Repository = "https://github.com/kosa8ai/verifiers-kosa8"
+Issues = "https://github.com/kosa8ai/verifiers-kosa8/issues"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["verifiers_kosa8"]
+
+[tool.hatch.build.targets.sdist]
+include = ["verifiers_kosa8", "tests", "examples", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC", "RUF100"]
+ignore = ["ASYNC109"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ASYNC230", "ASYNC240", "ASYNC251"]

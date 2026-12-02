@@ -1,0 +1,4 @@
+The MIT License in LICENSE covers the source code in this repository, the kosa8
+runtime for verifiers (verifiers-kosa8), only. It does not cover kosa8 itself (the
+kosa8 CLI, the kosa8d daemon or any other kosa8 software), which is licensed
+separately. verifiers is a project of Prime Intellect, licensed under its own terms.
