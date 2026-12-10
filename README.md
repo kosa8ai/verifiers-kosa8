@@ -26,7 +26,7 @@ Set `KOSA8_API_KEY` to a kosa8 Cloud API key. Create one at [app.kosa8.com](http
 export KOSA8_API_KEY=k8c_live_...
 ```
 
-kosa8 has a free Starter plan, no card needed. Plans are at [kosa8.com/pricing](https://kosa8.com/pricing/).
+kosa8 Cloud needs a paid plan: pick one at [kosa8.com/pricing](https://kosa8.com/pricing/).
 
 ## Quick start
 
