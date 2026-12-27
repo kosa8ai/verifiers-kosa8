@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "verifiers-kosa8"
-version = "0.1.0"
+version = "0.1.1"
 description = "kosa8 Cloud microVM sandboxes as a verifiers runtime"
 readme = "README.md"
 license = { text = "MIT" }

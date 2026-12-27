@@ -9,6 +9,6 @@ Select it in an environment config::
 
 from .backend import IMPORT_PATH, Kosa8Backend, Kosa8Config, egress_policy, size_for
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = ["IMPORT_PATH", "Kosa8Backend", "Kosa8Config", "__version__", "egress_policy", "size_for"]
